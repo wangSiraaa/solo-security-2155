@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Local reviewer entry point: new sign job -> approval/receipt -> rack install ->
+# visitor direction query.  Works when invoked from any current directory.
+set -euo pipefail
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
+export PYTHONPATH="$ROOT_DIR${PYTHONPATH:+:$PYTHONPATH}"
+
+exec python3 -m secureprint.signline review "$@"

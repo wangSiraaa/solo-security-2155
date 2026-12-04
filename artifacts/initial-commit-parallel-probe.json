@@ -1,0 +1,118 @@
+{
+  "initial_commit": "2fa8cb956bdc35c753b2b1b5f3ba5e3228ca6863",
+  "job_page_serials": {
+    "1": [
+      "OLD-SIGN-P1",
+      "NEW-SIGN-P1"
+    ]
+  },
+  "old_pickup_ticket": "T-0001",
+  "old_ticket_valid": true,
+  "old_ticket": {
+    "ticket_id": "T-0001",
+    "recipient": "展线装架席",
+    "sheets": [
+      "OLD-SIGN-P1"
+    ],
+    "cell_ids": [
+      "RACK-OLD-P1"
+    ],
+    "signature": {
+      "OLD-SIGN-P1": 3
+    },
+    "created_at": "2026-12-04T10:00:00+08:00",
+    "valid": true,
+    "delivered": false,
+    "delivered_at": null
+  },
+  "old_sheet": {
+    "serial": "OLD-SIGN-P1",
+    "job_id": "EXH-LINE-01",
+    "page_no": 1,
+    "status": "in_cell",
+    "cell_id": "RACK-OLD-P1",
+    "location": "cell",
+    "faces": {
+      "front": {
+        "state": "confirmed",
+        "candidates": [
+          "展线装架席"
+        ],
+        "job_id": "EXH-LINE-01",
+        "seq": 6
+      },
+      "back": {
+        "state": "confirmed",
+        "candidates": [
+          "展线装架席"
+        ],
+        "job_id": "EXH-LINE-01",
+        "seq": 8
+      }
+    },
+    "possible_owners": [
+      "展线装架席"
+    ],
+    "confirmed_owner": "展线装架席",
+    "safely_available": false
+  },
+  "new_sheet": {
+    "serial": "NEW-SIGN-P1",
+    "job_id": "EXH-LINE-01",
+    "page_no": 1,
+    "status": "in_printer",
+    "cell_id": null,
+    "location": "printer",
+    "faces": {
+      "front": {
+        "state": "unknown",
+        "candidates": null,
+        "job_id": null,
+        "seq": null
+      },
+      "back": {
+        "state": "unknown",
+        "candidates": null,
+        "job_id": null,
+        "seq": null
+      }
+    },
+    "possible_owners": null,
+    "confirmed_owner": null,
+    "safely_available": false
+  },
+  "page_query_for_committed_recipient": {
+    "serial": "NEW-SIGN-P1",
+    "job_id": "EXH-LINE-01",
+    "page_no": 1,
+    "status": "in_printer",
+    "cell_id": null,
+    "location": "printer",
+    "faces": {
+      "front": {
+        "state": "unknown",
+        "candidates": null,
+        "job_id": null,
+        "seq": null
+      },
+      "back": {
+        "state": "unknown",
+        "candidates": null,
+        "job_id": null,
+        "seq": null
+      }
+    },
+    "possible_owners": null,
+    "confirmed_owner": null,
+    "safely_available": false
+  },
+  "cells": [
+    {
+      "cell_id": "RACK-OLD-P1",
+      "owner": "展线装架席",
+      "sheet_serial": "OLD-SIGN-P1",
+      "locked": true,
+      "signed_to": "展线装架席"
+    }
+  ]
+}

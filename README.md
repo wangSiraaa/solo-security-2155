@@ -120,3 +120,87 @@ svc = ReleaseService.reopen(CustodyStore("custody.db"))
 svc.who_received("T-0001")
 # {'ticket_id': 'T-0001', 'recipient': '甲', 'sheets': [...], 'delivered': True, ...}
 ```
+
+## 临时展线方向牌换线（`secureprint.signline`）
+
+在同一套“实纸 / 工单 / 取件号 / 传感器回执”内核上，新增了展馆方向牌的替补认可、
+交接回单、支架时隙排程、装架和来客查牌闭环。核心边界仍然是：
+
+- 同工单同页的新物理张可以只是打印机口的备印；`Job.active_serial` 会把它作为
+  页查询的最新活动纸张返回，但**旧取件号仍只验证旧实纸**。
+- 没有馆方有效替补认可时，保留已批准旧牌和旧取件约；旧牌无意替换时仍可凭旧
+  取件号领走。
+- 即使已有批准、新纸已核验并出现在交接箱，也必须凭同一张交接回单完成装架，并经
+  来客查牌入口确认后，访客方向才切到新版；已启动导览的实际指向单独留观察记录。
+- 回单支持恢复后换支架；尺寸被现用支架拒收时生成 `pending_rack` 待装记录，不
+  静默换架、不作废回单。
+- 两个地点共用一个时隙：入口不能停读，侧廊允许停一个时隙；只有一套备用架，占用
+  后保留到时隙结束。`stop_reuse_original` 方案只完成允许停读的侧廊；
+  `spare_no_stop` 方案只完成使用备用架的入口。
+
+### 复核人本地入口
+
+```bash
+# 完整确定性故事：初始并行、批准换线、撤认可保旧、尺寸待装、两处排程、换组重跑
+python3 -m secureprint.signline review
+
+# 机器可读完整报告
+python3 -m secureprint.signline review --format json --output artifacts/canonical-review.json
+
+# 只看初始提交中“旧牌取件 + 同页新张仍在打印”的并行状态
+python3 -m secureprint.signline baseline
+
+# 印牌台回单 trace：原纸、候用纸、此刻有效版、装架单和时间线
+python3 -m secureprint.signline trace
+
+# 在另一个 Git 工作树中换一组方向和架号重跑
+python3 -m secureprint.signline replay \
+  --profile alternate --strategy spare_no_stop --format text
+
+# 或使用仓库根目录的可执行入口
+./bin/signline-review --format text
+```
+
+新增测试：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+关键确定性结果（固定时钟）：
+
+| 问题 | 结果 |
+|------|------|
+| 妥当入格旧牌的取件号 | `T-0001` |
+| 旧取件号此刻能否验证 | `True`（验证对象是 `OLD-SIGN-P1`） |
+| 页查询给出的活动纸张 | `NEW-SIGN-P1`，状态 `in_printer` |
+| 无馆方批准时的统一决定 | `KEEP_OLD_SIGN_AND_OLD_PICKUP` |
+| 已批准空架换线后来客入口 | `OLD-A/西展厅` → `NEW-A/V2-东向核准稿/东展厅`，架 `RACK-EMPTY-A` |
+| 撤回新牌工单的认可后重复同一申请 | `INS-... status=kept_old`，入口仍为 `OLD-C/西展厅`，旧票仍有效 |
+| 恢复同一回单并换 A1 专用架装 A2 牌 | `INS-... status=pending_rack`，回单保留，入口仍为旧牌 |
+| canonical 停读复用方案实际换成 | `SIDE_CORRIDOR`（`SIDE-OLD-V1/西` → `SIDE-NEW-V2/北`，t=20 撤旧、t=25 装新） |
+| canonical 备用架方案实际换成 | `ENTRY`（新牌上 `RACK-SPARE-01`，t=10 占用并保留到 t=60） |
+| alternate 换组方案实际换成 | `NORTH_GATE`：`NG-OLD-A3/南中庭` → `NG-NEW-B4/西展厅`，架 `RACK-SPARE-B7` |
+
+### Git 工作树与交付分支
+
+```bash
+# 初始提交单独检出，复查原来的取件/备印并行实现
+git worktree add --detach .worktrees/initial 2fa8cb956bdc35c753b2b1b5f3ba5e3228ca6863
+cd .worktrees/initial
+python3 -m unittest discover -s tests
+PYTHONPATH=. python3 /tmp/probe_initial_parallel.py   # 探针脚本可按仓库 API 复现
+cd /workspace
+
+# 本机交付分支
+git checkout -b delivery/sign-line-revision
+
+# 装架实现提交后，另检一个工作树再跑换组场景
+git worktree add --detach .worktrees/install-run <implementation-commit>
+cd .worktrees/install-run
+python3 -m unittest discover -s tests
+python3 -m secureprint.signline replay --profile alternate --strategy spare_no_stop
+```
+
+`.worktrees/` 已加入 `.gitignore`，不会把链接工作树误提交到交付分支。
+

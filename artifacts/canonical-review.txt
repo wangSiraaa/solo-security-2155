@@ -1,0 +1,96 @@
+地方展馆临时展线方向牌：复核人本地端到端入口
+========================================================================
+旧取件号 T-0001 验证=True；页查询活动纸张=NEW-SIGN-P1 (in_printer)
+统一规则: 无有效馆方替补认可时保住旧牌和旧取件约；认可且新纸已核实/图向匹配后，仍须凭回单装架并从来客入口确认，才把有效版切到新纸。
+
+## 初始提交工作树：取件与备印并行
+初始提交: 2fa8cb956bdc35c753b2b1b5f3ba5e3228ca6863
+初始内核把工单接令、实纸两面/回执、落格签认作为独立事件。旧牌 OLD-SIGN-P1 已两面确认并落入 RACK-OLD-P1，T-0001 仍可验证；同工单同页的 NEW-SIGN-P1 仅正常登记为 in_printer。Job.active_serial 按页号返回最新未失效实纸，因此页查询活动纸张是 NEW-SIGN-P1，但这只是工单页的最新物理张，不能使旧取件号失效，也不能承接旧凭件。
+旧牌取件号: T-0001；此刻可验证: True
+页查询活动纸张: NEW-SIGN-P1 (in_printer)
+无批准时策略: KEEP_OLD_SIGN_AND_OLD_PICKUP - 馆方替补认可状态为 draft；备印/新稿不能撤下已批准旧牌，同一旧取件号也不能承接未装架新牌
+旧牌无意替换时仍可领走: ticket=T-0001, delivered=True, sheets=['OLD-SIGN-P1']
+
+## 已核新牌 / 图向匹配 / 空架短暂停读 -> 来客入口确认
+交接回单: HR-0001；批准: APR-0001
+原纸: OLD-A (V1-西向旧稿) 取件号 T-0001
+候用纸: NEW-A (V2-东向核准稿)
+回单开具时有效版: V1-西向旧稿；批准替换版: V2-东向核准稿
+装架单: INS-0001 status=mounted strategy=empty_mount rack=RACK-EMPTY-A
+装架前来客查询: OLD-A -> 西展厅
+装架后来客查询: NEW-A -> →东展厅 rack=RACK-EMPTY-A
+入口确认: 来客查牌入口 at_minute=12
+箱中新牌阶段导览观察:
+  - TOUR-A-01 实际指向 西展厅 [←西展厅] 证据纸 OLD-A (V1-西向旧稿)
+装架后已启动导览观察:
+  - TOUR-A-01 实际指向 西展厅 [←西展厅] 证据纸 OLD-A (V1-西向旧稿)
+
+## 撤认可后同一申请保留旧牌；恢复同一张回单后尺寸不符 -> 待装
+撤回的认可请求: ['REQ-0001']
+撤认可后同一申请单: INS-0001 status=kept_old；替换认可当前状态为 revoked；同一申请不得换用新牌
+撤认可后入口查询: OLD-C -> 西展厅；旧取件号仍可验证=True
+旧架仍占: OLD-C
+恢复同一回单后换拒收尺寸支架: INS-0002 status=pending_rack；现用支架 RACK-SIZE-REJECT-C 拒收尺寸 A2；该架可接受 ['A1']
+待装期间入口仍为: OLD-C -> 西展厅
+已有导览方向留证:
+  - TOUR-C-1 -> 西展厅 via OLD-C (V1-入口西向旧稿)
+  - TOUR-C-2 -> 南中庭 via OLD-C-SIDE (V1-侧廊南向旧稿)
+
+## 两处急改：先约停读再复用原架（选定方案）
+profile=canonical-shared-slot strategy=stop_reuse_original slot=SLOT-URGENT-07
+实际换成: ['SIDE_CORRIDOR']
+仍沿用旧牌的方向:
+  - ENTRY: ENTRY-OLD-V1 →东展厅 rack=RACK-ENTRY-OLD
+订单明细:
+  - ENTRY(展馆入口): INS-0001 deferred/stop_reuse_original -> ENTRY-OLD-V1 →东展厅 rack=RACK-ENTRY-OLD
+      reason: 入口原牌不能停读；本策略只预约停读并复用原架，故该订单保留旧牌
+  - SIDE_CORRIDOR(侧廊): INS-0002 mounted/stop_reuse_original -> SIDE-NEW-V2 ↑北展厅 rack=RACK-SIDE-OLD
+备用架 RACK-SPARE-01: mounted=None occupied_since=None held_until=None min
+架位占用/释放时刻（相对时隙起点，分钟）:
+  - t= 0 rack.occupied          RACK-ENTRY-OLD ENTRY-OLD-V1
+  - t= 0 rack.occupied          RACK-SIDE-OLD SIDE-OLD-V1
+  - t=20 rack.sign_removed      RACK-SIDE-OLD SIDE-OLD-V1
+  - t=25 rack.sign_mounted      RACK-SIDE-OLD SIDE-NEW-V2
+导览观察:
+  - TOUR-ENTRY-07 实际指去 东展厅 via ENTRY-OLD-V1
+  - TOUR-SIDE-07 实际指去 西展厅 via SIDE-OLD-V1
+
+## 对照：借唯一备用架无停读
+profile=canonical-shared-slot strategy=spare_no_stop slot=SLOT-URGENT-07
+实际换成: ['ENTRY']
+仍沿用旧牌的方向:
+  - SIDE_CORRIDOR: SIDE-OLD-V1 ←西展厅 rack=RACK-SIDE-OLD
+订单明细:
+  - ENTRY(展馆入口): INS-0001 mounted/spare_no_stop -> ENTRY-NEW-V2 →东展厅 rack=RACK-SPARE-01
+  - SIDE_CORRIDOR(侧廊): INS-0002 deferred/spare_no_stop -> SIDE-OLD-V1 ←西展厅 rack=RACK-SIDE-OLD
+      reason: 唯一备用架 RACK-SPARE-01 已被 ENTRY-NEW-V2 占用，按规则留到时隙结束（held_until=60 min）
+备用架 RACK-SPARE-01: mounted=ENTRY-NEW-V2 occupied_since=10 held_until=60 min
+架位占用/释放时刻（相对时隙起点，分钟）:
+  - t= 0 rack.occupied          RACK-ENTRY-OLD ENTRY-OLD-V1
+  - t= 0 rack.occupied          RACK-SIDE-OLD SIDE-OLD-V1
+  - t=10 rack.sign_mounted      RACK-SPARE-01 ENTRY-NEW-V2
+  - t=10 rack.sign_removed      RACK-ENTRY-OLD ENTRY-OLD-V1
+导览观察:
+  - TOUR-ENTRY-07 实际指去 东展厅 via ENTRY-OLD-V1
+  - TOUR-SIDE-07 实际指去 西展厅 via SIDE-OLD-V1
+
+## 另一 Git 工作树换一组方向/架号：备用架方案
+profile=alternate-north-east-rack-set strategy=spare_no_stop slot=SLOT-URGENT-12
+实际换成: ['NORTH_GATE']
+仍沿用旧牌的方向:
+  - EAST_WING: EW-OLD-C5 ↑北展厅 rack=RACK-EW-ORIG-2
+订单明细:
+  - NORTH_GATE(北门入口): INS-0001 mounted/spare_no_stop -> NG-NEW-B4 ←西展厅 rack=RACK-SPARE-B7
+  - EAST_WING(东翼侧廊): INS-0002 deferred/spare_no_stop -> EW-OLD-C5 ↑北展厅 rack=RACK-EW-ORIG-2
+      reason: 唯一备用架 RACK-SPARE-B7 已被 NG-NEW-B4 占用，按规则留到时隙结束（held_until=60 min）
+备用架 RACK-SPARE-B7: mounted=NG-NEW-B4 occupied_since=10 held_until=60 min
+架位占用/释放时刻（相对时隙起点，分钟）:
+  - t= 0 rack.occupied          RACK-NG-ORIG-1 NG-OLD-A3
+  - t= 0 rack.occupied          RACK-EW-ORIG-2 EW-OLD-C5
+  - t=10 rack.sign_mounted      RACK-SPARE-B7 NG-NEW-B4
+  - t=10 rack.sign_removed      RACK-NG-ORIG-1 NG-OLD-A3
+导览观察:
+  - TOUR-NG-12 实际指去 南中庭 via NG-OLD-A3
+  - TOUR-EW-12 实际指去 北展厅 via EW-OLD-C5
+
+完成。完整结构化结果可用 --format json 获取。

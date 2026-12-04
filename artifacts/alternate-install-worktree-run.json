@@ -1,0 +1,847 @@
+{
+  "profile_id": "alternate-north-east-rack-set",
+  "line_id": "T-LINE-12",
+  "strategy": "spare_no_stop",
+  "slot": {
+    "slot_id": "SLOT-URGENT-12",
+    "starts_at": "2026-12-04T14:00:00+08:00",
+    "ends_at": "2026-12-04T15:00:00+08:00",
+    "duration_minutes": 60
+  },
+  "outcomes": [
+    {
+      "location_id": "NORTH_GATE",
+      "location_name": "北门入口",
+      "read_stop_allowed": false,
+      "order": {
+        "order_id": "INS-0001",
+        "receipt_id": "HR-0001",
+        "request_id": "REQ-0001",
+        "location_id": "NORTH_GATE",
+        "rack_id": "RACK-SPARE-B7",
+        "strategy": "spare_no_stop",
+        "status": "mounted",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "at_minute": 10,
+        "old_serial": "NG-OLD-A3",
+        "new_serial": "NG-NEW-B4",
+        "reason": null,
+        "details": {},
+        "events": [
+          {
+            "kind": "application.received",
+            "detail": "装架席凭回单 HR-0001 申请把 NG-NEW-B4 装到 RACK-SPARE-B7",
+            "at_minute": 10,
+            "actor": "装架席-阿架"
+          },
+          {
+            "kind": "rack.sign_mounted",
+            "detail": "new sign NG-NEW-B4 (V2-北门西向改稿) mounted in RACK-SPARE-B7",
+            "at_minute": 10
+          },
+          {
+            "kind": "rack.sign_removed",
+            "detail": "old sign NG-OLD-A3 removed from RACK-NG-ORIG-1; 新架已先装好；旧原架随后撤下，来客方向不出现空档",
+            "at_minute": 10,
+            "ticket_id": "T-0001",
+            "actor": "装架席-阿架"
+          }
+        ],
+        "visitor_confirmation": {
+          "location_id": "NORTH_GATE",
+          "at_minute": 12,
+          "queried_at": "2026-12-04T10:00:00+08:00",
+          "direction": {
+            "code": "ARROW-WEST",
+            "glyph": "←",
+            "direction": "west",
+            "target_hall": "西展厅"
+          },
+          "target_hall": "西展厅",
+          "effective_serial": "NG-NEW-B4",
+          "effective_revision": "V2-北门西向改稿",
+          "rack_id": "RACK-SPARE-B7",
+          "readable": true,
+          "source": "installed_rack",
+          "reason": null,
+          "confirmed_by": "来客查牌入口"
+        }
+      },
+      "visitor_confirmation": {
+        "location_id": "NORTH_GATE",
+        "at_minute": 12,
+        "queried_at": "2026-12-04T10:00:00+08:00",
+        "direction": {
+          "code": "ARROW-WEST",
+          "glyph": "←",
+          "direction": "west",
+          "target_hall": "西展厅"
+        },
+        "target_hall": "西展厅",
+        "effective_serial": "NG-NEW-B4",
+        "effective_revision": "V2-北门西向改稿",
+        "rack_id": "RACK-SPARE-B7",
+        "readable": true,
+        "source": "installed_rack",
+        "reason": null,
+        "confirmed_by": "来客查牌入口"
+      },
+      "visitor_query_at_slot_end": {
+        "location_id": "NORTH_GATE",
+        "at_minute": 30,
+        "queried_at": "2026-12-04T10:00:00+08:00",
+        "direction": {
+          "code": "ARROW-WEST",
+          "glyph": "←",
+          "direction": "west",
+          "target_hall": "西展厅"
+        },
+        "target_hall": "西展厅",
+        "effective_serial": "NG-NEW-B4",
+        "effective_revision": "V2-北门西向改稿",
+        "rack_id": "RACK-SPARE-B7",
+        "readable": true,
+        "source": "installed_rack",
+        "reason": null
+      },
+      "direction_still_old": false,
+      "direction_now_new": true
+    },
+    {
+      "location_id": "EAST_WING",
+      "location_name": "东翼侧廊",
+      "read_stop_allowed": true,
+      "order": {
+        "order_id": "INS-0002",
+        "receipt_id": "HR-0002",
+        "request_id": "REQ-0002",
+        "location_id": "EAST_WING",
+        "rack_id": null,
+        "strategy": "spare_no_stop",
+        "status": "deferred",
+        "created_at": "2026-12-04T10:00:00+08:00",
+        "at_minute": 10,
+        "old_serial": "EW-OLD-C5",
+        "new_serial": "EW-NEW-D6",
+        "reason": "唯一备用架 RACK-SPARE-B7 已被 NG-NEW-B4 占用，按规则留到时隙结束（held_until=60 min）",
+        "details": {},
+        "events": [
+          {
+            "kind": "install.deferred",
+            "detail": "唯一备用架 RACK-SPARE-B7 已被 NG-NEW-B4 占用，按规则留到时隙结束（held_until=60 min）",
+            "at_minute": 10
+          }
+        ],
+        "visitor_confirmation": null
+      },
+      "visitor_confirmation": null,
+      "visitor_query_at_slot_end": {
+        "location_id": "EAST_WING",
+        "at_minute": 30,
+        "queried_at": "2026-12-04T10:00:00+08:00",
+        "direction": {
+          "code": "ARROW-NORTH",
+          "glyph": "↑",
+          "direction": "north",
+          "target_hall": "北展厅"
+        },
+        "target_hall": "北展厅",
+        "effective_serial": "EW-OLD-C5",
+        "effective_revision": "V1-东翼北向旧稿",
+        "rack_id": "RACK-EW-ORIG-2",
+        "readable": true,
+        "source": "installed_rack",
+        "reason": null
+      },
+      "direction_still_old": true,
+      "direction_now_new": false
+    }
+  ],
+  "guide_observations": [
+    {
+      "observation_id": "OBS-0001",
+      "tour_id": "TOUR-NG-12",
+      "at_minute": 30,
+      "observed_at": "2026-12-04T10:00:00+08:00",
+      "directed_hall": "南中庭",
+      "arrow": {
+        "code": "ARROW-SOUTH",
+        "glyph": "↓",
+        "direction": "south",
+        "target_hall": "南中庭"
+      },
+      "source_serial": "NG-OLD-A3",
+      "source_revision": "V1-北门南向旧稿",
+      "note": "两处急改同一世界时隙结束时，已启动导览的实际方向留证"
+    },
+    {
+      "observation_id": "OBS-0002",
+      "tour_id": "TOUR-EW-12",
+      "at_minute": 30,
+      "observed_at": "2026-12-04T10:00:00+08:00",
+      "directed_hall": "北展厅",
+      "arrow": {
+        "code": "ARROW-NORTH",
+        "glyph": "↑",
+        "direction": "north",
+        "target_hall": "北展厅"
+      },
+      "source_serial": "EW-OLD-C5",
+      "source_revision": "V1-东翼北向旧稿",
+      "note": "两处急改同一世界时隙结束时，已启动导览的实际方向留证"
+    }
+  ],
+  "rack_occupancy": {
+    "events": [
+      {
+        "kind": "rack.occupied",
+        "at_minute": 0,
+        "rack_id": "RACK-NG-ORIG-1",
+        "serial": "NG-OLD-A3",
+        "detail": "rack RACK-NG-ORIG-1 occupied by current sign NG-OLD-A3 from minute 0"
+      },
+      {
+        "kind": "rack.occupied",
+        "at_minute": 0,
+        "rack_id": "RACK-EW-ORIG-2",
+        "serial": "EW-OLD-C5",
+        "detail": "rack RACK-EW-ORIG-2 occupied by current sign EW-OLD-C5 from minute 0"
+      },
+      {
+        "kind": "rack.sign_mounted",
+        "at_minute": 10,
+        "rack_id": "RACK-SPARE-B7",
+        "serial": "NG-NEW-B4",
+        "detail": "NG-NEW-B4 mounted in RACK-SPARE-B7 for NORTH_GATE"
+      },
+      {
+        "kind": "rack.sign_removed",
+        "at_minute": 10,
+        "rack_id": "RACK-NG-ORIG-1",
+        "serial": "NG-OLD-A3",
+        "detail": "old sign NG-OLD-A3 removed from RACK-NG-ORIG-1"
+      }
+    ],
+    "intervals": [
+      {
+        "rack_id": "RACK-NG-ORIG-1",
+        "intervals": [
+          {
+            "serial": "NG-OLD-A3",
+            "occupied_from_minute": 0,
+            "released_at_minute": 10
+          }
+        ]
+      },
+      {
+        "rack_id": "RACK-EW-ORIG-2",
+        "intervals": [
+          {
+            "serial": "EW-OLD-C5",
+            "occupied_from_minute": 0,
+            "released_at_minute": null
+          }
+        ]
+      },
+      {
+        "rack_id": "RACK-SPARE-B7",
+        "intervals": [
+          {
+            "serial": "NG-NEW-B4",
+            "occupied_from_minute": 10,
+            "released_at_minute": null
+          }
+        ]
+      }
+    ],
+    "current_racks": [
+      {
+        "rack_id": "RACK-SPARE-B7",
+        "location_id": "SPARE-POOL-B",
+        "assigned_location_id": "NORTH_GATE",
+        "label": "备用架 B7（换组号）",
+        "accepted_sizes": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "kind": "spare",
+        "mounted_serial": "NG-NEW-B4",
+        "mounted_revision": "V2-北门西向改稿",
+        "occupied_since_minute": 10,
+        "held_until_minute": 60,
+        "free": false
+      },
+      {
+        "rack_id": "RACK-NG-ORIG-1",
+        "location_id": "NORTH_GATE",
+        "assigned_location_id": null,
+        "label": "北门入口旧架",
+        "accepted_sizes": [
+          "A1"
+        ],
+        "kind": "original",
+        "mounted_serial": null,
+        "mounted_revision": null,
+        "occupied_since_minute": null,
+        "held_until_minute": null,
+        "free": true
+      },
+      {
+        "rack_id": "RACK-EW-ORIG-2",
+        "location_id": "EAST_WING",
+        "assigned_location_id": null,
+        "label": "东翼侧廊旧架",
+        "accepted_sizes": [
+          "A1"
+        ],
+        "kind": "original",
+        "mounted_serial": "EW-OLD-C5",
+        "mounted_revision": "V1-东翼北向旧稿",
+        "occupied_since_minute": 0,
+        "held_until_minute": null,
+        "free": false
+      }
+    ],
+    "note": "分钟从本时隙开始计；唯一备用架占用后 held_until_minute=时隙长度，不提前释放"
+  },
+  "rack_status": [
+    {
+      "rack_id": "RACK-SPARE-B7",
+      "location_id": "SPARE-POOL-B",
+      "assigned_location_id": "NORTH_GATE",
+      "label": "备用架 B7（换组号）",
+      "accepted_sizes": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "kind": "spare",
+      "mounted_serial": "NG-NEW-B4",
+      "mounted_revision": "V2-北门西向改稿",
+      "occupied_since_minute": 10,
+      "held_until_minute": 60,
+      "free": false
+    },
+    {
+      "rack_id": "RACK-NG-ORIG-1",
+      "location_id": "NORTH_GATE",
+      "assigned_location_id": null,
+      "label": "北门入口旧架",
+      "accepted_sizes": [
+        "A1"
+      ],
+      "kind": "original",
+      "mounted_serial": null,
+      "mounted_revision": null,
+      "occupied_since_minute": null,
+      "held_until_minute": null,
+      "free": true
+    },
+    {
+      "rack_id": "RACK-EW-ORIG-2",
+      "location_id": "EAST_WING",
+      "assigned_location_id": null,
+      "label": "东翼侧廊旧架",
+      "accepted_sizes": [
+        "A1"
+      ],
+      "kind": "original",
+      "mounted_serial": "EW-OLD-C5",
+      "mounted_revision": "V1-东翼北向旧稿",
+      "occupied_since_minute": 0,
+      "held_until_minute": null,
+      "free": false
+    }
+  ],
+  "timeline": [
+    {
+      "seq": 1,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "slot.added",
+      "detail": "time slot SLOT-URGENT-12: 2026-12-04T14:00:00+08:00..2026-12-04T15:00:00+08:00",
+      "refs": {
+        "slot_id": "SLOT-URGENT-12"
+      }
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "rack.added",
+      "detail": "rack RACK-SPARE-B7 at SPARE-POOL-B accepts ['A1', 'A2', 'A3'] (spare)",
+      "refs": {
+        "rack_id": "RACK-SPARE-B7",
+        "location_id": "SPARE-POOL-B"
+      }
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "location.added",
+      "detail": "北门入口 (NORTH_GATE) read_stop_allowed=False",
+      "refs": {
+        "location_id": "NORTH_GATE"
+      }
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "rack.added",
+      "detail": "rack RACK-NG-ORIG-1 at NORTH_GATE accepts ['A1'] (original)",
+      "refs": {
+        "rack_id": "RACK-NG-ORIG-1",
+        "location_id": "NORTH_GATE"
+      }
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "handover_box.added",
+      "detail": "handover box BOX-NG-NEW",
+      "refs": {
+        "box_id": "BOX-NG-NEW"
+      }
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "sign_paper.verified_placed",
+      "detail": "NG-OLD-A3 revision V1-北门南向旧稿 arrow ARROW-SOUTH in RACK-NG-ORIG-1",
+      "refs": {
+        "serial": "NG-OLD-A3",
+        "cell_id": "RACK-NG-ORIG-1",
+        "revision": "V1-北门南向旧稿"
+      }
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 0,
+      "kind": "rack.occupied",
+      "detail": "rack RACK-NG-ORIG-1 occupied by current sign NG-OLD-A3 from minute 0",
+      "refs": {
+        "rack_id": "RACK-NG-ORIG-1",
+        "serial": "NG-OLD-A3"
+      }
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "old_sign.pickup_ticket",
+      "detail": "old sign NG-OLD-A3 in RACK-NG-ORIG-1 has pickup ticket T-0001",
+      "refs": {
+        "ticket_id": "T-0001",
+        "serial": "NG-OLD-A3",
+        "rack_id": "RACK-NG-ORIG-1"
+      }
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "sign_paper.registered_printing",
+      "detail": "NG-NEW-B4 revision V2-北门西向改稿 is still printing for JOB-NG-12 p1",
+      "refs": {
+        "serial": "NG-NEW-B4",
+        "job_id": "JOB-NG-12",
+        "page_no": 1
+      }
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "sign_paper.candidate_verified_boxed",
+      "detail": "candidate NG-NEW-B4 revision V2-北门西向改稿 verified and in BOX-NG-NEW",
+      "refs": {
+        "serial": "NG-NEW-B4",
+        "box_id": "BOX-NG-NEW"
+      }
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.request_opened",
+      "detail": "request REQ-0001: NG-OLD-A3 (V1-北门南向旧稿) -> NG-NEW-B4 (V2-北门西向改稿)",
+      "refs": {
+        "request_id": "REQ-0001",
+        "location_id": "NORTH_GATE",
+        "job_id": "JOB-NG-12"
+      }
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.handler_attested",
+      "detail": "old_handler 北门旧牌经手人-赵旧 (HANDLER-OLD-NG12) attested NG-OLD-A3",
+      "refs": {
+        "request_id": "REQ-0001",
+        "role": "old_handler",
+        "serial": "NG-OLD-A3",
+        "attestation": "sha256:c4eed3fb5043d1bd79aa2a89"
+      }
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.handler_attested",
+      "detail": "new_handler 北门新牌经手人-钱新 (HANDLER-NEW-NG12) attested NG-NEW-B4",
+      "refs": {
+        "request_id": "REQ-0001",
+        "role": "new_handler",
+        "serial": "NG-NEW-B4",
+        "attestation": "sha256:3c9611609d2c1b5f2b3d6af1"
+      }
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.approved",
+      "detail": "地方展馆 approved substitution APR-0001 for request REQ-0001",
+      "refs": {
+        "request_id": "REQ-0001",
+        "approval_id": "APR-0001",
+        "approved_by": "馆方急改值班-许砚"
+      }
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "handover.receipt_issued",
+      "detail": "receipt HR-0001 traces old NG-OLD-A3, candidate NG-NEW-B4, effective V1-北门南向旧稿",
+      "refs": {
+        "receipt_id": "HR-0001",
+        "request_id": "REQ-0001"
+      }
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "handover.box_seen",
+      "detail": "交接席在箱中看到新牌 NG-NEW-B4；导览与来客入口仍不得报为已换",
+      "refs": {
+        "receipt_id": "HR-0001",
+        "serial": "NG-NEW-B4",
+        "cell_id": "BOX-NG-NEW",
+        "observer": "交接席-箱检员"
+      }
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "guide.started",
+      "detail": "guide 导览员-阿北 on TOUR-NG-12 currently directs 南中庭",
+      "refs": {
+        "tour_id": "TOUR-NG-12",
+        "source_serial": "NG-OLD-A3"
+      }
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "location.added",
+      "detail": "东翼侧廊 (EAST_WING) read_stop_allowed=True",
+      "refs": {
+        "location_id": "EAST_WING"
+      }
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "rack.added",
+      "detail": "rack RACK-EW-ORIG-2 at EAST_WING accepts ['A1'] (original)",
+      "refs": {
+        "rack_id": "RACK-EW-ORIG-2",
+        "location_id": "EAST_WING"
+      }
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "handover_box.added",
+      "detail": "handover box BOX-EW-NEW",
+      "refs": {
+        "box_id": "BOX-EW-NEW"
+      }
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "sign_paper.verified_placed",
+      "detail": "EW-OLD-C5 revision V1-东翼北向旧稿 arrow ARROW-NORTH in RACK-EW-ORIG-2",
+      "refs": {
+        "serial": "EW-OLD-C5",
+        "cell_id": "RACK-EW-ORIG-2",
+        "revision": "V1-东翼北向旧稿"
+      }
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 0,
+      "kind": "rack.occupied",
+      "detail": "rack RACK-EW-ORIG-2 occupied by current sign EW-OLD-C5 from minute 0",
+      "refs": {
+        "rack_id": "RACK-EW-ORIG-2",
+        "serial": "EW-OLD-C5"
+      }
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "old_sign.pickup_ticket",
+      "detail": "old sign EW-OLD-C5 in RACK-EW-ORIG-2 has pickup ticket T-0002",
+      "refs": {
+        "ticket_id": "T-0002",
+        "serial": "EW-OLD-C5",
+        "rack_id": "RACK-EW-ORIG-2"
+      }
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "sign_paper.registered_printing",
+      "detail": "EW-NEW-D6 revision V2-东翼东向改稿 is still printing for JOB-EW-12 p1",
+      "refs": {
+        "serial": "EW-NEW-D6",
+        "job_id": "JOB-EW-12",
+        "page_no": 1
+      }
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "sign_paper.candidate_verified_boxed",
+      "detail": "candidate EW-NEW-D6 revision V2-东翼东向改稿 verified and in BOX-EW-NEW",
+      "refs": {
+        "serial": "EW-NEW-D6",
+        "box_id": "BOX-EW-NEW"
+      }
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.request_opened",
+      "detail": "request REQ-0002: EW-OLD-C5 (V1-东翼北向旧稿) -> EW-NEW-D6 (V2-东翼东向改稿)",
+      "refs": {
+        "request_id": "REQ-0002",
+        "location_id": "EAST_WING",
+        "job_id": "JOB-EW-12"
+      }
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.handler_attested",
+      "detail": "old_handler 东翼旧牌经手人-李东 (HANDLER-OLD-EW12) attested EW-OLD-C5",
+      "refs": {
+        "request_id": "REQ-0002",
+        "role": "old_handler",
+        "serial": "EW-OLD-C5",
+        "attestation": "sha256:5faa23c5548d617f77a45311"
+      }
+    },
+    {
+      "seq": 28,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.handler_attested",
+      "detail": "new_handler 东翼新牌经手人-周东 (HANDLER-NEW-EW12) attested EW-NEW-D6",
+      "refs": {
+        "request_id": "REQ-0002",
+        "role": "new_handler",
+        "serial": "EW-NEW-D6",
+        "attestation": "sha256:216e5983d1783da45691759b"
+      }
+    },
+    {
+      "seq": 29,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "replacement.approved",
+      "detail": "地方展馆 approved substitution APR-0002 for request REQ-0002",
+      "refs": {
+        "request_id": "REQ-0002",
+        "approval_id": "APR-0002",
+        "approved_by": "馆方急改值班-许砚"
+      }
+    },
+    {
+      "seq": 30,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "handover.receipt_issued",
+      "detail": "receipt HR-0002 traces old EW-OLD-C5, candidate EW-NEW-D6, effective V1-东翼北向旧稿",
+      "refs": {
+        "receipt_id": "HR-0002",
+        "request_id": "REQ-0002"
+      }
+    },
+    {
+      "seq": 31,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "handover.box_seen",
+      "detail": "交接席在箱中看到新牌 EW-NEW-D6；导览与来客入口仍不得报为已换",
+      "refs": {
+        "receipt_id": "HR-0002",
+        "serial": "EW-NEW-D6",
+        "cell_id": "BOX-EW-NEW",
+        "observer": "交接席-箱检员"
+      }
+    },
+    {
+      "seq": 32,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": null,
+      "kind": "guide.started",
+      "detail": "guide 导览员-阿东 on TOUR-EW-12 currently directs 北展厅",
+      "refs": {
+        "tour_id": "TOUR-EW-12",
+        "source_serial": "EW-OLD-C5"
+      }
+    },
+    {
+      "seq": 33,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 10,
+      "kind": "rack.sign_mounted",
+      "detail": "NG-NEW-B4 mounted in RACK-SPARE-B7 for NORTH_GATE",
+      "refs": {
+        "receipt_id": "HR-0001",
+        "order_id": "INS-0001",
+        "rack_id": "RACK-SPARE-B7",
+        "serial": "NG-NEW-B4"
+      }
+    },
+    {
+      "seq": 34,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 10,
+      "kind": "rack.sign_removed",
+      "detail": "old sign NG-OLD-A3 removed from RACK-NG-ORIG-1",
+      "refs": {
+        "rack_id": "RACK-NG-ORIG-1",
+        "serial": "NG-OLD-A3",
+        "ticket_id": "T-0001"
+      }
+    },
+    {
+      "seq": 35,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 10,
+      "kind": "install.mounted",
+      "detail": "order INS-0001 completed via spare_no_stop",
+      "refs": {
+        "order_id": "INS-0001",
+        "receipt_id": "HR-0001",
+        "location_id": "NORTH_GATE",
+        "rack_id": "RACK-SPARE-B7"
+      }
+    },
+    {
+      "seq": 36,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 12,
+      "kind": "visitor.direction_confirmed",
+      "detail": "visitor entry NORTH_GATE sees 西展厅 via NG-NEW-B4",
+      "refs": {
+        "location_id": "NORTH_GATE",
+        "serial": "NG-NEW-B4",
+        "confirmed_by": "来客查牌入口"
+      }
+    },
+    {
+      "seq": 37,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 10,
+      "kind": "install.deferred",
+      "detail": "receipt HR-0002 deferred under spare_no_stop: 唯一备用架 RACK-SPARE-B7 已被 NG-NEW-B4 占用，按规则留到时隙结束（held_until=60 min）",
+      "refs": {
+        "receipt_id": "HR-0002",
+        "order_id": "INS-0002",
+        "location_id": "EAST_WING"
+      }
+    },
+    {
+      "seq": 38,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 30,
+      "kind": "guide.observed_direction",
+      "detail": "TOUR-NG-12 (导览员-阿北) actually points to 南中庭 via NG-OLD-A3",
+      "refs": {
+        "tour_id": "TOUR-NG-12",
+        "source_serial": "NG-OLD-A3"
+      }
+    },
+    {
+      "seq": 39,
+      "at": "2026-12-04T10:00:00+08:00",
+      "at_minute": 30,
+      "kind": "guide.observed_direction",
+      "detail": "TOUR-EW-12 (导览员-阿东) actually points to 北展厅 via EW-OLD-C5",
+      "refs": {
+        "tour_id": "TOUR-EW-12",
+        "source_serial": "EW-OLD-C5"
+      }
+    }
+  ],
+  "summary": {
+    "actual_replacements": [
+      "NORTH_GATE"
+    ],
+    "still_old_directions": [
+      {
+        "location_id": "EAST_WING",
+        "effective_serial": "EW-OLD-C5",
+        "direction": {
+          "code": "ARROW-NORTH",
+          "glyph": "↑",
+          "direction": "north",
+          "target_hall": "北展厅"
+        },
+        "rack_id": "RACK-EW-ORIG-2"
+      }
+    ],
+    "spare_rack": {
+      "rack_id": "RACK-SPARE-B7",
+      "location_id": "SPARE-POOL-B",
+      "assigned_location_id": "NORTH_GATE",
+      "label": "备用架 B7（换组号）",
+      "accepted_sizes": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "kind": "spare",
+      "mounted_serial": "NG-NEW-B4",
+      "mounted_revision": "V2-北门西向改稿",
+      "occupied_since_minute": 10,
+      "held_until_minute": 60,
+      "free": false
+    }
+  }
+}

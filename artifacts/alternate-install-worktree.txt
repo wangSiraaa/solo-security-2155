@@ -1,0 +1,18 @@
+## 重跑 alternate-north-east-rack-set / spare_no_stop
+profile=alternate-north-east-rack-set strategy=spare_no_stop slot=SLOT-URGENT-12
+实际换成: ['NORTH_GATE']
+仍沿用旧牌的方向:
+  - EAST_WING: EW-OLD-C5 ↑北展厅 rack=RACK-EW-ORIG-2
+订单明细:
+  - NORTH_GATE(北门入口): INS-0001 mounted/spare_no_stop -> NG-NEW-B4 ←西展厅 rack=RACK-SPARE-B7
+  - EAST_WING(东翼侧廊): INS-0002 deferred/spare_no_stop -> EW-OLD-C5 ↑北展厅 rack=RACK-EW-ORIG-2
+      reason: 唯一备用架 RACK-SPARE-B7 已被 NG-NEW-B4 占用，按规则留到时隙结束（held_until=60 min）
+备用架 RACK-SPARE-B7: mounted=NG-NEW-B4 occupied_since=10 held_until=60 min
+架位占用/释放时刻（相对时隙起点，分钟）:
+  - t= 0 rack.occupied          RACK-NG-ORIG-1 NG-OLD-A3
+  - t= 0 rack.occupied          RACK-EW-ORIG-2 EW-OLD-C5
+  - t=10 rack.sign_mounted      RACK-SPARE-B7 NG-NEW-B4
+  - t=10 rack.sign_removed      RACK-NG-ORIG-1 NG-OLD-A3
+导览观察:
+  - TOUR-NG-12 实际指去 南中庭 via NG-OLD-A3
+  - TOUR-EW-12 实际指去 北展厅 via EW-OLD-C5

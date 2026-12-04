@@ -1,7 +1,10 @@
 ## git worktree list
-/workspace                         cc17a48 [delivery/sign-line-revision]
+/workspace                         74f8029 [delivery]
 /workspace/.worktrees/initial      2fa8cb9 (detached HEAD)
 /workspace/.worktrees/install-run  cc17a48 (detached HEAD)
+
+## branches
+* delivery 74f8029 chore: record alternate worktree replay evidence
 
 ## initial worktree HEAD/status
 2fa8cb956bdc35c753b2b1b5f3ba5e3228ca6863
@@ -12,5 +15,6 @@ cc17a487cbeb3eab13d2588175663f77e951a3ba
 ## HEAD (no branch)
 
 ## delivery branch log
-cc17a48 (HEAD -> delivery/sign-line-revision) feat: add sign-line replacement and installation workflow
+74f8029 (HEAD -> delivery) chore: record alternate worktree replay evidence
+cc17a48 feat: add sign-line replacement and installation workflow
 2fa8cb9 (grafted) Initial task materials 2155

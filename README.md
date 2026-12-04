@@ -189,17 +189,20 @@ python3 -m unittest discover -s tests -v
 git worktree add --detach .worktrees/initial 2fa8cb956bdc35c753b2b1b5f3ba5e3228ca6863
 cd .worktrees/initial
 python3 -m unittest discover -s tests
-PYTHONPATH=. python3 /tmp/probe_initial_parallel.py   # 探针脚本可按仓库 API 复现
 cd /workspace
+PYTHONPATH=/workspace/.worktrees/initial \
+  python3 /workspace/scripts/probe_initial_parallel.py \
+  > artifacts/initial-commit-parallel-probe.json
 
-# 本机交付分支
-git checkout -b delivery/sign-line-revision
+# 本机交付分支（本环境最终分支名即为 delivery）
+git checkout -b delivery
 
 # 装架实现提交后，另检一个工作树再跑换组场景
-git worktree add --detach .worktrees/install-run <implementation-commit>
+git worktree add --detach .worktrees/install-run cc17a487cbeb3eab13d2588175663f77e951a3ba
 cd .worktrees/install-run
 python3 -m unittest discover -s tests
-python3 -m secureprint.signline replay --profile alternate --strategy spare_no_stop
+python3 -m secureprint.signline replay \
+  --profile alternate --strategy spare_no_stop
 ```
 
 `.worktrees/` 已加入 `.gitignore`，不会把链接工作树误提交到交付分支。
